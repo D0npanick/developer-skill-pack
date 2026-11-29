@@ -1,6 +1,6 @@
 ---
 name: ux-auto-improve
-description: "Improve one section of an app end to end, in a loop: a cheap reviewer critiques the section (UX, DRY, modularity, speed, reliability, missing user stories), a strong model (Opus or Fable) judges the proposals for user experience and argues against them adversarially, cheap implementers build the survivors in parallel with regression tests, the lead tests and merges, and every merged improvement is defended with a narrated before/after walkthrough video (female voice). Code-only changes get clear system illustrations instead of screen recordings. Use when asked to 'auto-improve the app', 'run ux-auto-improve', 'review and improve a section', or invoked as /ux-auto-improve [section]."
+description: "Improve one section of an app end to end, in a loop: a cheap reviewer critiques the section (UX, DRY, modularity, speed, reliability, missing user stories), a strong reasoning model judges the proposals for user experience and argues against them adversarially, cheap implementers build the survivors in parallel with regression tests, the lead tests and merges, and every merged improvement is defended with a narrated before/after walkthrough video (female voice). Code-only changes get clear system illustrations instead of screen recordings. Use when asked to 'auto-improve the app', 'run ux-auto-improve', 'review and improve a section', or invoked as /ux-auto-improve [section]."
 version: 0.1.0
 user_invocable: true
 ---
@@ -17,7 +17,7 @@ pages" or "Settings"). Run it under `/loop` to keep going section by section.
 
 The lead (you) owns choosing the section, checking claims, integration,
 merging and the final report. Subagents do the reviewing, building and
-recording. Every subagent gets an explicit `model`.
+recording. Use the delegation mechanism available in the current harness. Choose available models by capability and cost, respecting explicit user settings; do not require a particular provider. If delegation is unavailable, explain that the independent review/parallel workflow cannot be completed before changing the agreed workflow.
 
 ## The round
 
@@ -31,8 +31,8 @@ repo, or in a scratch folder if the repo should not carry it. Prefer recently
 shipped areas that have had no UX pass.
 
 ### 2. Review (cheap model)
-Spawn one reviewer (`sonnet`; use `opus` or `fable` only when the section is an
-architecture question). It reads the code and the plan docs, starts the app
+Spawn one cost-effective reviewer; use a stronger reasoning model when the section is an
+architecture question. It reads the code and the plan docs, starts the app
 (the project's demo/preview stack, never the user's live instance), seeds fake
 data if needed, uses the section through a real browser, and screenshots it.
 It answers, with file:line or screenshot evidence:
@@ -49,7 +49,7 @@ counts as an improvement. No new product surfaces or speculative abstractions.
 **Lead check:** reopen 2–3 of the strongest cited claims in the code yourself
 before passing them on.
 
-### 3. Judge and adversarial check (Opus or Fable)
+### 3. Judge and adversarial check (strong reasoning model)
 Spawn one strong reviewer with the proposals file and screenshots. For each
 proposal it answers:
 - Does the experience get better, faster, easier, more intuitive, or does it add clutter?
@@ -68,7 +68,7 @@ testers (screens, states, light and dark, phone width).
 second reviewer often finds the first one's evidence came from bad seed data.
 
 ### 4. Build (cheap models, in parallel)
-One `sonnet` implementer per package (merge tiny packages into a neighbour),
+One cost-effective implementation agent per package (merge tiny packages into a neighbour),
 each in its own git worktree and branch, all launched in one message. Each brief
 names: the spec section, owned files and other agents' files, failing
 regression test first, focused tests and typecheck, a hand test in a real
